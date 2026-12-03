@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ｜ジョウキ株式会社</title>
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+<nav id="breadcrumb" data-trail="お問い合わせ"></nav>
+
+<main id="main" class="container">
+  <div class="page-head">
+    <h1>お問い合わせ</h1>
+    <p>内容を選んでご入力ください。担当部署より3営業日以内にご連絡します。</p>
+  </div>
+
+  <section style="margin-top:16px">
+    <p class="notice">よくある質問で解決できる場合があります。先に<a href="support.html">サポート・よくある質問</a>もご覧ください。</p>
+
+    <form class="form mt-16" id="contact-form" novalidate>
+      <div>
+        <label for="type">お問い合わせの種類<span class="req">必須</span></label>
+        <select id="type" name="type" required>
+          <option value="">選択してください</option>
+          <option value="support">購入・返金・アカウントについて</option>
+          <option value="developer">ゲーム配信について（開発者・パブリッシャーの方）</option>
+          <option value="recruit">採用・エントリーについて</option>
+          <option value="other">その他（取材・提携など）</option>
+        </select>
+        <p class="error" id="type-err" hidden>お問い合わせの種類を選択してください。</p>
+      </div>
+      <div id="job-wrap" hidden>
+        <label for="job">希望職種（エントリーの方）</label>
+        <select id="job" name="job">
+          <option value="">未定・相談したい</option>
+          <option value="engineer">エンジニア</option>
+          <option value="promotion">プロモーション</option>
+          <option value="store">ストア運営</option>
+          <option value="support">カスタマーサポート</option>
+          <option value="partner">パートナー営業（中途）</option>
+        </select>
+        <p class="hint">職種の詳細は<a href="jobs.html">職種紹介</a>をご覧ください。</p>
+      </div>
+      <div>
+        <label for="name">お名前<span class="req">必須</span></label>
+        <input id="name" name="name" required autocomplete="name" placeholder="例：東海 太郎">
+        <p class="error" id="name-err" hidden>お名前を入力してください。</p>
+      </div>
+      <div>
+        <label for="email">メールアドレス<span class="req">必須</span></label>
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="例：taro@example.com">
+        <p class="hint">返信はこのアドレスにお送りします。</p>
+        <p class="error" id="email-err" hidden>正しいメールアドレスを入力してください（例：taro@example.com）。</p>
+      </div>
+      <div>
+        <label for="message">お問い合わせ内容<span class="req">必須</span></label>
+        <textarea id="message" name="message" rows="6" required placeholder="購入したゲーム名、症状などをできるだけ具体的にご記入ください。"></textarea>
+        <p class="error" id="message-err" hidden>お問い合わせ内容を入力してください。</p>
+      </div>
+      <div><button class="btn btn-primary" type="submit">送信する</button></div>
+    </form>
+
+    <div class="card mt-16" id="done" tabindex="-1" hidden>
+      <h2>送信が完了しました</h2>
+      <p>お問い合わせありがとうございます。担当部署より3営業日以内にご連絡します。</p>
+      <p class="muted">（実習用デモサイトのため、実際には送信されていません）</p>
+      <a href="index.html">ストアトップへ戻る</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/data.js?v=11"></script>
+<script src="js/layout.js?v=11"></script>
+<script src="js/pages.js?v=11"></script>
+</body>
+</html>

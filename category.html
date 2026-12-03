@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カテゴリ｜ジョウキストア</title>
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body data-page="category" data-section="store">
+<div id="site-header"></div>
+<nav id="breadcrumb" data-trail="カテゴリ"></nav>
+
+<main id="main" class="container">
+  <!-- カテゴリ一覧（?g= なし） -->
+  <div id="cat-index">
+    <div class="page-head">
+      <h1>カテゴリから探す</h1>
+      <p>遊びたいジャンルを選んでください。タグからも探せます。</p>
+    </div>
+    <section aria-labelledby="h-genres">
+      <div class="sec-head"><h2 id="h-genres">ジャンル</h2></div>
+      <div class="grid grid-3" id="cat-tiles"></div>
+    </section>
+    <section aria-labelledby="h-tags">
+      <div class="sec-head"><h2 id="h-tags">人気のタグ</h2></div>
+      <div class="card" id="tag-cloud"></div>
+    </section>
+  </div>
+
+  <!-- 個別カテゴリ（?g=ジャンル名） -->
+  <div id="cat-one">
+    <div class="page-head">
+      <h1 id="cat-h1"></h1>
+      <p id="cat-desc"></p>
+    </div>
+    <section>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div class="tabs" id="cat-sort" role="group" aria-label="並び順">
+          <button type="button" data-mode="popular">人気順</button>
+          <button type="button" data-mode="new">新しい順</button>
+          <button type="button" data-mode="price">価格が安い順</button>
+        </div>
+        <p class="result-count" id="cat-count" style="margin:0"></p>
+      </div>
+      <div class="grid grid-4" id="cat-grid"></div>
+    </section>
+    <section aria-labelledby="h-other">
+      <div class="sec-head"><h2 id="h-other">ほかのカテゴリ</h2><a href="category.html">カテゴリ一覧へ</a></div>
+      <div id="other-cats"></div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/data.js?v=11"></script>
+<script src="js/layout.js?v=11"></script>
+<script src="js/pages.js?v=11"></script>
+</body>
+</html>

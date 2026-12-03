@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ジョウキストア｜PCゲーム配信プラットフォーム（ジョウキ株式会社）</title>
+<meta name="description" content="ジョウキ株式会社が運営するPCゲーム配信プラットフォーム「ジョウキストア」。新作・限定セール・カテゴリからゲームを探せます。">
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body data-page="home" data-section="store">
+<div id="site-header"></div>
+
+<main id="main" class="container">
+  <p class="demo-banner" role="note">
+    <span aria-hidden="true">ⓘ</span>
+    <span><strong>ご注意：</strong>このWebサイトは授業（東海大学 メディアコンテンツ応用実習）での学習用に作成したものです。実在の企業・商用サイトではありません。掲載の会社・ゲーム・価格はすべて架空であり、購入やお問い合わせは実際には行われません。</span>
+  </p>
+
+  <section aria-labelledby="h-feat" style="margin-top:20px">
+    <div class="sec-head"><h2 id="h-feat">おすすめ・注目のゲーム</h2></div>
+    <div class="featured" id="featured">
+      <div class="feat-slide"></div>
+      <button class="car-btn car-prev" type="button" aria-label="前のおすすめ">‹</button>
+      <button class="car-btn car-next" type="button" aria-label="次のおすすめ">‹</button>
+      <div class="car-dots"></div>
+      <p class="sr-only car-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-daily">
+    <div class="sec-head">
+      <h2 id="h-daily">📅 本日のおすすめ <span class="daily-sub" id="daily-date"></span></h2>
+      <a href="daily.html">過去のおすすめも見る</a>
+    </div>
+    <p class="daily-sub" style="margin:-6px 0 10px" id="daily-next"></p>
+    <div id="daily"></div>
+  </section>
+
+  <section aria-labelledby="h-sale">
+    <div class="sec-head"><h2 id="h-sale">🔥 期間限定セール</h2><a href="sale.html" id="sale-count">すべて見る</a></div>
+    <div class="grid grid-4" id="sale-spot"></div>
+  </section>
+
+  <section aria-labelledby="h-tab">
+    <div class="sec-head"><h2 id="h-tab">新作・人気・発売予定・無料</h2><a href="new.html">新作・発売予定ページへ</a></div>
+    <div id="tab-home"></div>
+  </section>
+
+  <section aria-labelledby="h-cat">
+    <div class="sec-head"><h2 id="h-cat">カテゴリから探す</h2><a href="category.html">すべてのカテゴリ</a></div>
+    <div class="grid grid-3" id="cat-tiles"></div>
+  </section>
+
+  <section aria-labelledby="h-news">
+    <div class="sec-head"><h2 id="h-news">ニュース</h2><a href="news.html">ニュース一覧</a></div>
+    <ul class="news-list" id="top-news"></ul>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/data.js?v=11"></script>
+<script src="js/layout.js?v=11"></script>
+<script src="js/pages.js?v=11"></script>
+</body>
+</html>

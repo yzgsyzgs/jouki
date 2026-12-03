@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サポート・よくある質問｜ジョウキストア</title>
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body data-page="support">
+<div id="site-header"></div>
+<nav id="breadcrumb" data-trail="サポート"></nav>
+
+<main id="main" class="container">
+  <div class="page-head">
+    <h1>サポート・よくある質問</h1>
+    <p>ジョウキストアのアカウント、購入、返金、ダウンロードに関するご案内です。</p>
+  </div>
+
+  <section aria-labelledby="h-search">
+    <div class="sec-head"><h2 id="h-search">質問を検索する</h2></div>
+    <div class="side-box" role="search" style="max-width:560px">
+      <label>キーワード<input id="faq-q" type="search" placeholder="例：返金、パスワード、支払い"></label>
+    </div>
+    <p id="faq-none" class="empty mt-8" hidden>該当する質問が見つかりませんでした。<a href="contact.html?type=support">お問い合わせフォーム</a>からご連絡ください。</p>
+    <p class="muted">カテゴリ：
+      <a href="#faq-account">アカウント</a> ／ <a href="#faq-purchase">購入・支払い・返金</a> ／ <a href="#faq-download">ダウンロード・動作</a>
+    </p>
+  </section>
+
+  <section class="faq" id="faq-account" aria-labelledby="h-account">
+    <div class="sec-head"><h2 id="h-account">アカウント</h2></div>
+    <details><summary>アカウントを作成するには？</summary>
+      <div><p>ジョウキストアの「新規登録」から、メールアドレスとパスワードを入力して登録します。登録は無料です。</p></div></details>
+    <details><summary>パスワードを忘れました</summary>
+      <div><p>ログイン画面の「パスワードを忘れた方」から、登録メールアドレス宛てに再設定用のメールを送信できます。</p></div></details>
+    <details><summary>登録メールアドレスを変更したい</summary>
+      <div><p>ログイン後、「アカウント設定」→「メールアドレス」から変更できます。</p></div></details>
+  </section>
+
+  <section class="faq" id="faq-purchase" aria-labelledby="h-purchase">
+    <div class="sec-head"><h2 id="h-purchase">購入・支払い・返金</h2></div>
+    <details><summary>使える支払い方法は？</summary>
+      <div><p>クレジットカード、コンビニ払い、ジョウキストア ギフトカードをご利用いただけます。</p></div></details>
+    <details><summary>購入したゲームを返金してほしい</summary>
+      <div>
+        <p>次の条件をどちらも満たす場合、返金を申請できます。</p>
+        <ul><li>購入から7日以内</li><li>プレイ時間が合計90分未満</li></ul>
+        <p>申請は<a href="contact.html?type=support">お問い合わせフォーム</a>から「購入・返金について」を選んでください。</p>
+      </div></details>
+    <details><summary>セール価格で買ったゲームが、後でさらに安くなりました</summary>
+      <div><p>購入後の価格変更による差額の返金は行っておりません。セールの終了日は各ゲームのページと<a href="sale.html">限定セール</a>ページでご確認いただけます。</p></div></details>
+    <details><summary>予約したゲームはいつ遊べますか？</summary>
+      <div><p>発売日の0時からダウンロードできます。発売日は<a href="new.html#release">発売予定カレンダー</a>でご確認ください。</p></div></details>
+  </section>
+
+  <section class="faq" id="faq-download" aria-labelledby="h-download">
+    <div class="sec-head"><h2 id="h-download">ダウンロード・動作</h2></div>
+    <details><summary>自分のパソコンで動くか確認したい</summary>
+      <div><p>各ゲームの詳細ページにある「動作環境（必要スペック）」をご確認ください。</p></div></details>
+    <details><summary>ダウンロードが途中で止まります</summary>
+      <div><p>空き容量とネットワーク接続をご確認のうえ、ジョウキストアを再起動してください。改善しない場合はお問い合わせください。</p></div></details>
+  </section>
+
+  <section aria-labelledby="h-contact">
+    <div class="sec-head"><h2 id="h-contact">解決しないときは</h2></div>
+    <div class="card">
+      <p>サポート窓口がお答えします。受付時間：<span id="hours"></span></p>
+      <a class="btn btn-primary" href="contact.html?type=support">サポートに問い合わせる</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/data.js?v=11"></script>
+<script src="js/layout.js?v=11"></script>
+<script src="js/pages.js?v=11"></script>
+</body>
+</html>

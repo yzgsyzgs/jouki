@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期間限定セール｜ジョウキストア</title>
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body data-page="sale" data-section="store">
+<div id="site-header"></div>
+<nav id="breadcrumb" data-trail="限定セール"></nav>
+
+<main id="main" class="container">
+  <div class="sale-hero">
+    <h1>期間限定セール</h1>
+    <p>人気タイトルが期間限定でお得に。セールはゲームごとに終了日が異なります。</p>
+    <div class="big-pct" id="max-pct"></div>
+  </div>
+
+  <section aria-labelledby="h-dd">
+    <div class="sec-head"><h2 id="h-dd">🎁 本日限定セール</h2><a href="daily.html">本日のおすすめへ</a></div>
+    <div id="daily-deal"></div>
+  </section>
+
+  <section aria-labelledby="h-ending">
+    <div class="sec-head"><h2 id="h-ending">⏱ まもなく終了（7日以内）</h2></div>
+    <ul class="rowlist" id="ending"></ul>
+  </section>
+
+  <section aria-labelledby="h-all">
+    <div class="sec-head"><h2 id="h-all">セール中のすべてのゲーム</h2></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div class="tabs" id="sale-sort" role="group" aria-label="並び順">
+        <button type="button" data-mode="pct">割引率が高い順</button>
+        <button type="button" data-mode="ends">終了が近い順</button>
+        <button type="button" data-mode="price">セール価格が安い順</button>
+      </div>
+      <label class="muted" style="font-size:.88rem">割引率：
+        <select id="sale-min" class="select">
+          <option value="0">すべて</option>
+          <option value="30">30%以上</option>
+          <option value="50">50%以上</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-count" id="sale-count" aria-live="polite"></p>
+    <div class="grid grid-4" id="sale-grid"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/data.js?v=11"></script>
+<script src="js/layout.js?v=11"></script>
+<script src="js/pages.js?v=11"></script>
+</body>
+</html>
