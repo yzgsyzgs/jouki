@@ -21,6 +21,8 @@ const COMPANY_NAV = [
   { key: "jobs",        href: "jobs.html",        label: "職種紹介" },
   { key: "interview",   href: "interview.html",   label: "社員インタビュー" },
   { key: "workstyle",   href: "workstyle.html",   label: "働く環境" },
+  { key: "internship",  href: "internship.html",  label: "インターンシップ" },
+  { key: "seminar",     href: "seminar.html",     label: "説明会・イベント" },
   { key: "recruitfaq",  href: "recruit-faq.html", label: "選考の流れ・FAQ" }
 ];
 

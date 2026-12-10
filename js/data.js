@@ -12,7 +12,8 @@ const COMPANY = {
   capital: "600万円",
   sales: "12億円",
   employees: "70名",
-  address: "【未定】",
+  address: "神奈川県平塚市",
+  station: "JR東海道線「平塚駅」",
   tel: "【未定】",
   supportHours: "平日 10:00〜18:00（土日祝・年末年始を除く）"
 };
@@ -256,6 +257,8 @@ const GAMES = [
 
 /* category: 新作 / セール / お知らせ / 採用 */
 const NEWS = [
+  { date: "2026-12-08", category: "採用", title: "冬季インターンシップ（12月下旬開始）の参加者を募集しています" },
+  { date: "2026-12-03", category: "採用", title: "2028年卒業予定の方向け 会社説明会・社員座談会の日程を公開しました" },
   { date: "2026-12-01", category: "セール", title: "期間限定セール開催中。人気タイトルが最大60%OFF" },
   { date: "2026-12-01", category: "お知らせ", title: "毎日おすすめが変わる「本日のおすすめ」を開始しました" },
   { date: "2026-11-28", category: "新作", title: "「ネコと灯台」を配信開始しました" },
@@ -266,6 +269,67 @@ const NEWS = [
   { date: "2026-11-01", category: "採用", title: "2028年度 新卒採用エントリーの受付を開始しました" },
   { date: "2026-10-15", category: "お知らせ", title: "年末年始のサポート窓口休業のお知らせ" },
   { date: "2026-10-01", category: "お知らせ", title: "支払い方法にコンビニ払いを追加しました" }
+];
+
+/* ---------- 冬季インターンシップ（12月下旬開始） ----------
+   deadline を過ぎると自動で「受付終了」になる */
+const INTERNSHIPS = [
+  { id: "engineer", course: "エンジニアコース", icon: "💻", days: "5日間",
+    start: "2026-12-21", end: "2026-12-25", deadline: "2026-12-14", time: "10:00〜17:00",
+    place: "平塚本社（対面）", seats: 6, job: "engineer",
+    desc: "ストアの「検索」と「おすすめ」を題材に、3人1組のチームで小さな機能を企画・開発し、最終日に発表します。",
+    learn: ["Webサービス開発の進め方（企画→設計→実装→テスト）", "現場エンジニアによるコードレビュー", "大量のゲームデータを扱う工夫"],
+    need: "プログラミング経験は問いません（授業で少し触った程度でOK）" },
+  { id: "promotion", course: "プロモーションコース", icon: "📣", days: "5日間",
+    start: "2026-12-21", end: "2026-12-25", deadline: "2026-12-14", time: "10:00〜17:00",
+    place: "平塚本社（対面）", seats: 6, job: "promotion",
+    desc: "配信中のタイトルを1本選び、セール企画・ニュース記事・SNS投稿までを考えて、プロモーション担当者に提案します。",
+    learn: ["セール・本日のおすすめの企画の立て方", "読まれるニュース記事の書き方", "数字（アクセス・売上）で効果を確かめる方法"],
+    need: "ゲームが好きな方、文章を書くのが好きな方" },
+  { id: "store", course: "ストア運営・サポート 1day仕事体験", icon: "🛒", days: "1日",
+    start: "2026-12-23", end: "2026-12-23", deadline: "2026-12-18", time: "13:00〜17:00",
+    place: "平塚本社（対面）", seats: 12, job: "store",
+    desc: "配信タイトルの審査と、ユーザーからの問い合わせ対応を、実際に近い題材で体験します。",
+    learn: ["ストアページの審査で見るポイント", "わかりやすい返信メールの書き方"],
+    need: "特になし（1日だけ参加したい方におすすめ）" }
+];
+
+/* 5日間コースの共通スケジュール */
+const INTERN_SCHEDULE = [
+  { day: "12月21日（月）", title: "1日目：オリエンテーション", text: "会社とストアの仕組み、チーム分け、テーマ発表" },
+  { day: "12月22日（火）", title: "2日目：調査・企画", text: "ユーザーの行動データやレビューを見て、課題を見つける" },
+  { day: "12月23日（水）", title: "3日目：制作①", text: "社員メンターと一緒に、機能・企画をつくる" },
+  { day: "12月24日（木）", title: "4日目：制作②・中間レビュー", text: "社員からのフィードバックをもとに改善" },
+  { day: "12月25日（金）", title: "5日目：最終発表・懇親会", text: "代表・社員の前で発表、フィードバック、懇親会" }
+];
+
+/* ---------- 新卒向け 会社説明会・イベント ----------
+   date が今日より前なら自動で「終了」、full:true は「満席」 */
+const SEMINARS = [
+  { id: "s01", date: "2026-11-20", time: "18:00〜19:00", type: "説明会", title: "オンライン会社説明会（第1回）",
+    format: "オンライン", place: "Zoom", seats: 100, full: false,
+    desc: "事業内容・職種・選考の流れを人事担当がご説明します。" },
+  { id: "s02", date: "2026-12-05", time: "14:00〜16:00", type: "セミナー", title: "業界研究セミナー「ゲーム配信の仕事」",
+    format: "オンライン", place: "Zoom", seats: 200, full: false,
+    desc: "ゲームが遊ぶ人に届くまでの流れと、そこで働く人の仕事を紹介します。" },
+  { id: "s03", date: "2026-12-12", time: "14:00〜15:30", type: "説明会", title: "オンライン会社説明会（第2回）",
+    format: "オンライン", place: "Zoom（お申し込み後にURLをお送りします）", seats: 100, full: false,
+    desc: "事業内容・職種・選考の流れのご説明と、質疑応答の時間があります。" },
+  { id: "s04", date: "2026-12-17", time: "15:00〜17:00", type: "説明会", title: "本社見学つき会社説明会",
+    format: "対面", place: "平塚本社（神奈川県平塚市）", seats: 20, full: true,
+    desc: "オフィスを見学しながら、実際の働く様子をご覧いただけます。" },
+  { id: "s05", date: "2027-01-16", time: "14:00〜15:30", type: "座談会", title: "社員座談会（エンジニア編）",
+    format: "オンライン", place: "Zoom", seats: 40, full: false,
+    desc: "入社1〜3年目のエンジニアに、仕事内容や入社の決め手を気軽に質問できます。" },
+  { id: "s06", date: "2027-01-23", time: "14:00〜15:30", type: "座談会", title: "社員座談会（プロモーション・ストア運営編）",
+    format: "オンライン", place: "Zoom", seats: 40, full: false,
+    desc: "セールやおすすめ企画を担当する社員が、仕事のやりがいをお話しします。" },
+  { id: "s07", date: "2027-02-06", time: "14:00〜15:30", type: "説明会", title: "オンライン会社説明会（第3回）",
+    format: "オンライン", place: "Zoom", seats: 100, full: false,
+    desc: "第1回・第2回と同じ内容です。参加できなかった方はこちらへどうぞ。" },
+  { id: "s08", date: "2027-03-03", time: "13:00〜16:00", type: "説明会", title: "会社説明会＋選考案内（対面）",
+    format: "対面", place: "平塚本社（神奈川県平塚市）", seats: 30, full: false,
+    desc: "本選考の詳しいご案内と、希望者には当日そのまま書類提出も受け付けます。" }
 ];
 
 /* ---------- 日付・価格ユーティリティ ---------- */
@@ -283,6 +347,18 @@ function isNew(g) {   /* 発売から60日以内 */
 }
 function daysLeft(dateStr) { return Math.round((new Date(dateStr) - new Date(todayStr())) / 86400000); }
 function fmtDate(s) { const [y, m, d] = s.split("-"); return `${y}年${Number(m)}月${Number(d)}日`; }
+function weekday(s) { return "日月火水木金土"[new Date(s + "T00:00:00").getDay()]; }
+/* 説明会の状態：ended（終了）/ today（本日開催）/ full（満席）/ open（受付中） */
+function seminarStatus(s, on = todayStr()) {
+  if (s.date < on) return "ended";
+  if (s.date === on) return "today";
+  return s.full ? "full" : "open";
+}
+/* インターンの状態：open（受付中）/ closed（受付終了）/ done（終了） */
+function internStatus(c, on = todayStr()) {
+  if (c.end < on) return "done";
+  return c.deadline < on ? "closed" : "open";
+}
 function fmtShort(s) { const [, m, d] = s.split("-"); return `${Number(m)}月${Number(d)}日`; }
 function yen(n) { return n === 0 ? "無料" : "¥" + n.toLocaleString("ja-JP"); }
 function genreInfo(name) { return GENRES.find(x => x.name === name) || { name, icon: "🎮", desc: "" }; }

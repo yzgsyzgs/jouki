@@ -85,6 +85,57 @@ function newsItem(n) {
   return `<li><time datetime="${n.date}">${n.date.replace(/-/g, ".")}</time><span class="badge ${n.category === "セール" ? "badge-sale" : n.category === "新作" ? "badge-new" : "tag"}">${esc(n.category)}</span><span>${esc(n.title)}</span></li>`;
 }
 
+/* 【未定】の部分を黄色の目印にして表示 */
+function ph(s) { return esc(s).replace(/【[^】]*】/g, m => `<span class="placeholder">${m}</span>`); }
+function leftLabel(dateStr) { const n = daysLeft(dateStr); return n === 0 ? "本日締切" : `あと${n}日`; }
+
+/* 説明会・イベントの1行 */
+const SEM_STATUS = { open: ["受付中", "st-open"], full: ["満席", "st-full"], today: ["本日開催", "st-today"], ended: ["終了", "st-ended"] };
+function seminarRow(s) {
+  const st = seminarStatus(s);
+  const [label, cls] = SEM_STATUS[st];
+  const [, m, d] = s.date.split("-");
+  const left = daysLeft(s.date);
+  const act = st === "open"
+    ? `<a class="btn btn-primary btn-sm" href="contact.html?type=seminar&amp;seminar=${s.id}">予約する<span class="sr-only">：${esc(s.title)}</span></a>`
+    : `<span class="muted">${st === "full" ? "満席のため<br>受付を終了しました" : st === "today" ? "本日開催<br>（受付終了）" : "終了しました"}</span>`;
+  return `<li class="event${st === "ended" ? " is-ended" : ""}">
+    <div class="event-date" aria-hidden="true"><span>${Number(m)}月</span><b>${Number(d)}</b><span>（${weekday(s.date)}）</span></div>
+    <div class="event-body">
+      <p class="event-meta"><span class="badge ${cls}">${label}</span> <span class="tag">${esc(s.type)}</span><span class="tag">${esc(s.format)}</span>${st === "open" && left <= 7 ? `<span class="badge badge-soon">あと${left}日</span>` : ""}</p>
+      <h3><span class="sr-only">${fmtDate(s.date)}（${weekday(s.date)}）</span>${esc(s.title)}</h3>
+      <p>${esc(s.desc)}</p>
+      <p class="event-info">🕑 ${s.time}　📍 ${ph(s.place)}　👥 定員${s.seats}名</p>
+    </div>
+    <div class="event-act">${act}</div>
+  </li>`;
+}
+
+/* インターンシップのコースカード */
+function internPeriod(c) {
+  const a = `${fmtDate(c.start)}（${weekday(c.start)}）`;
+  return c.start === c.end ? a : `${a}〜${fmtShort(c.end)}（${weekday(c.end)}）`;
+}
+function internCard(c) {
+  const st = internStatus(c);
+  const label = { open: "受付中", closed: "受付終了", done: "終了" }[st];
+  return `<article class="intern" id="${c.id}" aria-labelledby="h-${c.id}">
+    <div class="intern-head"><span class="intern-icon" aria-hidden="true">${c.icon}</span>
+      <div><h3 id="h-${c.id}">${esc(c.course)}</h3>
+      <p class="event-meta"><span class="badge ${st === "open" ? "st-open" : "st-ended"}">${label}</span> <span class="tag">${c.days}</span><span class="tag">定員${c.seats}名</span></p></div></div>
+    <p>${esc(c.desc)}</p>
+    <table class="data compact"><tbody>
+      <tr><th scope="row">日程</th><td>${internPeriod(c)}<br>${c.time}</td></tr>
+      <tr><th scope="row">場所</th><td>${ph(c.place)}</td></tr>
+      <tr><th scope="row">応募締切</th><td>${fmtDate(c.deadline)}（${weekday(c.deadline)}）${st === "open" ? ` <strong class="left">${leftLabel(c.deadline)}</strong>` : ""}</td></tr>
+      <tr><th scope="row">対象</th><td>${esc(c.need)}</td></tr>
+    </tbody></table>
+    <h4>このコースで学べること</h4>
+    <ul>${c.learn.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    ${st === "open" ? `<a class="btn btn-primary" href="contact.html?type=intern&amp;course=${c.id}">このコースに応募する</a>` : `<p class="muted">受付は終了しました。</p>`}
+  </article>`;
+}
+
 /* カテゴリタイルの淡い背景色（ライトテーマ用） */
 const GENRE_COLORS = [["#fde3e0", "#fff7f6"], ["#ece3fb", "#faf7ff"], ["#ddf3e6", "#f6fcf8"], ["#dde9f8", "#f6f9fe"],
   ["#f6efd2", "#fefcf3"], ["#d9f1f1", "#f5fbfb"], ["#fbe6d4", "#fffaf5"], ["#d8ecf9", "#f5fafe"], ["#f8e0ee", "#fff7fb"]];
@@ -498,6 +549,7 @@ const PAGES = {
     document.getElementById("profile").innerHTML = rows.map(([k, v]) =>
       `<tr><th scope="row">${k}</th><td>${v.includes("【") ? `<span class="placeholder">${esc(v)}</span>` : esc(v)}</td></tr>`).join("");
     document.getElementById("addr").textContent = COMPANY.address;
+    document.getElementById("station").textContent = COMPANY.station;
     document.getElementById("stat-games").textContent = GAMES.length;
   },
 
@@ -515,16 +567,97 @@ const PAGES = {
   /* ---------- 採用FAQ ---------- */
   recruitfaq() {},
 
+  /* ---------- 採用トップ：インターン・説明会のお知らせ ---------- */
+  recruit() {
+    const next = SEMINARS.filter(s => seminarStatus(s) !== "ended").slice(0, 3);
+    document.getElementById("recruit-events").innerHTML =
+      next.map(seminarRow).join("") || `<li class="muted">現在予定されているイベントはありません。</li>`;
+    const open = INTERNSHIPS.filter(c => internStatus(c) === "open");
+    const box = document.getElementById("recruit-intern");
+    box.innerHTML = open.length
+      ? `<p><strong>冬季インターンシップ 参加者募集中</strong>（12月21日〜開催）</p>
+         <ul>${open.map(c => `<li><a href="internship.html#${c.id}">${esc(c.course)}</a>（${c.days}・締切 ${fmtShort(c.deadline)}）</li>`).join("")}</ul>
+         <a class="btn btn-primary" href="internship.html">インターンシップの詳細</a>`
+      : `<p>冬季インターンシップの受付は終了しました。</p><a class="btn btn-secondary" href="internship.html">開催内容を見る</a>`;
+  },
+
+  /* ---------- インターンシップ ---------- */
+  internship() {
+    document.getElementById("intern-courses").innerHTML = INTERNSHIPS.map(internCard).join("");
+    document.getElementById("intern-schedule").innerHTML = INTERN_SCHEDULE.map(d =>
+      `<li><strong>${d.title}</strong>　<span class="muted">${d.day}</span><br>${esc(d.text)}</li>`).join("");
+    const open = INTERNSHIPS.filter(c => internStatus(c) === "open").sort((a, b) => a.deadline < b.deadline ? -1 : 1);
+    document.getElementById("intern-status").innerHTML = open.length
+      ? `<strong>参加者募集中：</strong>最も近い応募締切は <strong>${fmtDate(open[0].deadline)}（${weekday(open[0].deadline)}）</strong>（${esc(open[0].course)}・${leftLabel(open[0].deadline)}）です。`
+      : `<strong>冬季インターンシップの受付は終了しました。</strong>次回の募集は<a href="news.html">ニュース</a>でお知らせします。`;
+  },
+
+  /* ---------- 会社説明会・イベント ---------- */
+  seminar() {
+    const tabs = document.querySelectorAll("#sem-tabs button");
+    const list = document.getElementById("sem-list");
+    const count = document.getElementById("sem-count");
+    const upcoming = SEMINARS.filter(s => seminarStatus(s) !== "ended");
+    const show = fmt => {
+      tabs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fmt === fmt)));
+      const rows = upcoming.filter(s => !fmt || s.format === fmt);
+      const open = rows.filter(s => seminarStatus(s) === "open").length;
+      count.textContent = `${rows.length}件（うち予約受付中 ${open}件）`;
+      list.innerHTML = rows.map(seminarRow).join("") || `<li class="muted">該当するイベントはありません。</li>`;
+    };
+    tabs.forEach(b => b.addEventListener("click", () => show(b.dataset.fmt)));
+    show("");
+    const past = SEMINARS.filter(s => seminarStatus(s) === "ended").reverse();
+    document.getElementById("sem-past-n").textContent = past.length;
+    document.getElementById("sem-past").innerHTML = past.map(seminarRow).join("");
+    document.getElementById("sem-past-wrap").hidden = !past.length;
+  },
+
   /* ---------- お問い合わせ・エントリー ---------- */
   contact() {
     const form = document.getElementById("contact-form");
     const p = new URLSearchParams(location.search);
-    if (p.get("type")) form.elements.type.value = p.get("type");
-    const jobWrap = document.getElementById("job-wrap");
-    const syncJob = () => { jobWrap.hidden = form.elements.type.value !== "recruit"; };
-    form.elements.type.addEventListener("change", syncJob);
-    if (p.get("job")) form.elements.job.value = p.get("job");
-    syncJob();
+    const el = form.elements;
+
+    /* 予約できる説明会・応募できるコースだけを選択肢にする */
+    SEMINARS.filter(s => seminarStatus(s) === "open").forEach(s =>
+      el.seminar.add(new Option(`${fmtShort(s.date)}（${weekday(s.date)}）${s.time}　${s.title}`, s.id)));
+    INTERNSHIPS.filter(c => internStatus(c) === "open").forEach(c =>
+      el.course.add(new Option(`${c.course}（${internPeriod(c)}）`, c.id)));
+
+    if (p.get("type")) el.type.value = p.get("type");
+    if (p.get("job")) el.job.value = p.get("job");
+    if (p.get("seminar")) el.seminar.value = p.get("seminar");
+    if (p.get("course")) el.course.value = p.get("course");
+
+    /* 種類に応じて、必要な入力欄だけを表示する */
+    const WRAPS = { recruit: ["job-wrap"], intern: ["course-wrap", "student-wrap"], seminar: ["seminar-wrap", "student-wrap"] };
+    const OPTIONAL_MSG = ["intern", "seminar"];
+    const sync = () => {
+      const t = el.type.value;
+      const show = WRAPS[t] || [];
+      ["job-wrap", "course-wrap", "seminar-wrap", "student-wrap"].forEach(id => {
+        const box = document.getElementById(id);
+        box.hidden = !show.includes(id);
+        box.querySelectorAll("[data-req]").forEach(x => { x.required = !box.hidden; });
+      });
+      const optional = OPTIONAL_MSG.includes(t);
+      el.message.required = !optional;
+      const mark = document.getElementById("message-req");
+      mark.textContent = optional ? "任意" : "必須";
+      mark.classList.toggle("opt", optional);
+      el.message.placeholder = t === "intern" ? "志望動機や、インターンで挑戦したいことがあればご記入ください。"
+        : t === "seminar" ? "事前に聞きたいことがあればご記入ください。"
+        : "購入したゲーム名、症状などをできるだけ具体的にご記入ください。";
+    };
+    el.type.addEventListener("change", sync);
+    sync();
+
+    const DONE = {
+      intern: "インターンシップへのご応募ありがとうございます。書類選考の結果は、応募締切から3日以内にメールでお知らせします。",
+      seminar: "ご予約を受け付けました。開催日の前日までに、参加方法（オンラインの場合はURL）をメールでお送りします。",
+      recruit: "エントリーありがとうございます。今後の選考のご案内をメールでお送りします。"
+    };
     form.addEventListener("submit", e => {
       e.preventDefault();
       let first = null;
@@ -537,6 +670,9 @@ const PAGES = {
       });
       if (first) { first.focus(); return; }
       form.hidden = true;
+      const msg = DONE[form.elements.type.value];
+      document.getElementById("done-title").textContent = { intern: "応募が完了しました", seminar: "予約が完了しました", recruit: "エントリーが完了しました" }[form.elements.type.value] || "送信が完了しました";
+      if (msg) document.getElementById("done-msg").textContent = msg;
       const done = document.getElementById("done");
       done.hidden = false; done.focus();
     });

@@ -554,6 +554,61 @@ main > section .steps li, main > section details { background: var(--soft); }
 /* セクション見出し右のリンク */
 .sec-head a { background: var(--soft); }
 
+/* =========================================================
+   インターンシップ・説明会
+   ========================================================= */
+.btn-sm { padding: 7px 16px; font-size: .88rem; }
+.badge.st-open { background: #3f7d16; color: #fff; }
+.badge.st-full { background: #b3261e; color: #fff; }
+.badge.st-today { background: var(--accent-dark); color: #fff; }
+.badge.st-ended { background: #8d97a5; color: #fff; }
+.event-meta { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.event-meta .tag { margin: 0; }
+
+.event-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.event {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+  background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px;
+}
+.event-date { text-align: center; background: #fff; border: 2px solid var(--accent); border-radius: 8px; padding: 6px 0; color: var(--accent-dark); line-height: 1.2; }
+.event-date span { display: block; font-size: .75rem; font-weight: 700; }
+.event-date b { display: block; font-size: 1.7rem; }
+.event-body h3 { margin: 2px 0; font-size: 1.05rem; }
+.event-body p { margin: 0; font-size: .88rem; }
+.event-body .event-info { color: var(--text-sub); margin-top: 4px; font-size: .84rem; }
+.event-act { text-align: center; font-size: .82rem; min-width: 110px; }
+.event.is-ended { opacity: .72; }
+.event.is-ended .event-date { border-color: #b8c0cc; color: var(--text-sub); }
+details .event-list { margin-top: 10px; }
+#sem-past-wrap summary { font-weight: 700; color: var(--heading); }
+
+.intern-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.intern { background: var(--soft); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.intern-head { display: flex; gap: 12px; align-items: center; }
+.intern-icon { font-size: 1.8rem; width: 52px; height: 52px; border-radius: 50%; background: #fff; display: grid; place-items: center; border: 1px solid var(--line); flex: none; }
+.intern h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.intern p { margin: 0; font-size: .9rem; }
+.intern h4 { margin: 4px 0 0; font-size: .82rem; color: var(--accent-dark); }
+.intern ul { margin: 0; padding-left: 1.2em; font-size: .88rem; }
+.intern .btn { margin-top: auto; align-self: flex-start; }
+.intern table.compact { font-size: .86rem; background: #fff; }
+.intern table.compact th { width: 5.5em; white-space: nowrap; }
+.intern .left { color: #b3261e; margin-left: 4px; }
+
+.recruit-news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; align-items: start; }
+.recruit-news .card p { margin: 0 0 6px; }
+.recruit-news .card ul { margin: 0 0 12px; padding-left: 1.2em; font-size: .92rem; }
+.sub-title { margin: 0 0 8px; font-size: .95rem; color: var(--heading); }
+.form .req.opt { background: #8d97a5; }
+
+@media (max-width: 860px) { .recruit-news { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .event { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .event-date b { font-size: 1.4rem; }
+  .event-act { grid-column: 1 / -1; text-align: left; min-width: 0; }
+  .event-act .btn { width: 100%; }
+}
+
 @media (max-width: 640px) {
   :root { --band-h: 300px; }
   main > section:not(.job):not(.iv), main > .page-head, #cat-index > section, #cat-one > section,

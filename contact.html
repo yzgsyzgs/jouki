@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>お問い合わせ｜ジョウキ株式会社</title>
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body data-page="contact">
 <div id="site-header"></div>
@@ -27,9 +27,39 @@
           <option value="support">購入・返金・アカウントについて</option>
           <option value="developer">ゲーム配信について（開発者・パブリッシャーの方）</option>
           <option value="recruit">採用・エントリーについて</option>
+          <option value="intern">インターンシップへの応募</option>
+          <option value="seminar">会社説明会・イベントの予約</option>
           <option value="other">その他（取材・提携など）</option>
         </select>
         <p class="error" id="type-err" hidden>お問い合わせの種類を選択してください。</p>
+      </div>
+      <div id="course-wrap" hidden>
+        <label for="course">応募するコース<span class="req">必須</span></label>
+        <select id="course" name="course" data-req>
+          <option value="">選択してください</option>
+        </select>
+        <p class="hint">各コースの内容は<a href="internship.html">インターンシップ</a>をご覧ください。受付中のコースのみ表示しています。</p>
+        <p class="error" id="course-err" hidden>応募するコースを選択してください。</p>
+      </div>
+      <div id="seminar-wrap" hidden>
+        <label for="seminar">参加するイベント<span class="req">必須</span></label>
+        <select id="seminar" name="seminar" data-req>
+          <option value="">選択してください</option>
+        </select>
+        <p class="hint">日程は<a href="seminar.html">説明会・イベント</a>をご覧ください。予約受付中のものだけを表示しています。</p>
+        <p class="error" id="seminar-err" hidden>参加するイベントを選択してください。</p>
+      </div>
+      <div id="student-wrap" hidden>
+        <label for="school">学校名・学部<span class="req">必須</span></label>
+        <input id="school" name="school" data-req autocomplete="organization" placeholder="例：東海大学 情報通信学部">
+        <p class="error" id="school-err" hidden>学校名・学部を入力してください。</p>
+        <label for="grad" style="margin-top:14px">卒業予定</label>
+        <select id="grad" name="grad">
+          <option value="2028">2028年3月</option>
+          <option value="2029">2029年3月以降</option>
+          <option value="2027">2027年3月</option>
+          <option value="other">その他</option>
+        </select>
       </div>
       <div id="job-wrap" hidden>
         <label for="job">希望職種（エントリーの方）</label>
@@ -55,7 +85,7 @@
         <p class="error" id="email-err" hidden>正しいメールアドレスを入力してください（例：taro@example.com）。</p>
       </div>
       <div>
-        <label for="message">お問い合わせ内容<span class="req">必須</span></label>
+        <label for="message">お問い合わせ内容<span class="req" id="message-req">必須</span></label>
         <textarea id="message" name="message" rows="6" required placeholder="購入したゲーム名、症状などをできるだけ具体的にご記入ください。"></textarea>
         <p class="error" id="message-err" hidden>お問い合わせ内容を入力してください。</p>
       </div>
@@ -63,8 +93,8 @@
     </form>
 
     <div class="card mt-16" id="done" tabindex="-1" hidden>
-      <h2>送信が完了しました</h2>
-      <p>お問い合わせありがとうございます。担当部署より3営業日以内にご連絡します。</p>
+      <h2 id="done-title">送信が完了しました</h2>
+      <p id="done-msg">お問い合わせありがとうございます。担当部署より3営業日以内にご連絡します。</p>
       <p class="muted">（実習用デモサイトのため、実際には送信されていません）</p>
       <a href="index.html">ストアトップへ戻る</a>
     </div>
@@ -72,8 +102,8 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="js/data.js?v=11"></script>
-<script src="js/layout.js?v=11"></script>
-<script src="js/pages.js?v=11"></script>
+<script src="js/data.js?v=14"></script>
+<script src="js/layout.js?v=14"></script>
+<script src="js/pages.js?v=14"></script>
 </body>
 </html>
