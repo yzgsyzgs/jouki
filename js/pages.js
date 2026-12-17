@@ -132,7 +132,7 @@ function internCard(c) {
     </tbody></table>
     <h4>このコースで学べること</h4>
     <ul>${c.learn.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    ${st === "open" ? `<a class="btn btn-primary" href="contact.html?type=intern&amp;course=${c.id}">このコースに応募する</a>` : `<p class="muted">受付は終了しました。</p>`}
+    ${st === "open" ? `<a class="btn btn-primary" href="apply.html?course=${c.id}">このコースに応募する</a>` : `<p class="muted">受付は終了しました。</p>`}
   </article>`;
 }
 
@@ -223,6 +223,16 @@ const byPct = (a, b) => currentSale(b).pct - currentSale(a).pct;
    ページごとの処理
    ========================================================= */
 const PAGES = {
+  portal() {
+    if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    document.querySelectorAll(".gate").forEach(gate => {
+      gate.addEventListener("pointermove", event => {
+        const rect = gate.getBoundingClientRect();
+        gate.style.setProperty("--x", (event.clientX - rect.left) + "px");
+        gate.style.setProperty("--y", (event.clientY - rect.top) + "px");
+      });
+    });
+  },
 
   /* ---------- ストアトップ ---------- */
   home() {
@@ -431,7 +441,7 @@ const PAGES = {
     const spec = specOf(g);
     document.title = `${g.title}｜${COMPANY.store}`;
     const bc = document.querySelector(".breadcrumb ol");
-    if (bc) bc.innerHTML = `<li><a href="index.html">ストア</a></li><li><a href="category.html">カテゴリ</a></li>
+    if (bc) bc.innerHTML = `<li><a href="store.html">ストア</a></li><li><a href="category.html">カテゴリ</a></li>
       <li><a href="category.html?g=${encodeURIComponent(g.genre)}">${esc(g.genre)}</a></li><li aria-current="page">${esc(g.title)}</li>`;
 
     const art = g.art || [];
@@ -516,7 +526,8 @@ const PAGES = {
       list.innerHTML = NEWS.filter(n => !cat || n.category === cat).map(newsItem).join("");
     };
     tabs.forEach(b => b.addEventListener("click", () => show(b.dataset.cat)));
-    show("");
+    const category = new URLSearchParams(location.search).get("cat");
+    show([...tabs].some(tab => tab.dataset.cat === category) ? category : "");
   },
 
   /* ---------- サポート（FAQ 絞り込み） ---------- */
@@ -586,9 +597,9 @@ const PAGES = {
     document.getElementById("intern-courses").innerHTML = INTERNSHIPS.map(internCard).join("");
     document.getElementById("intern-schedule").innerHTML = INTERN_SCHEDULE.map(d =>
       `<li><strong>${d.title}</strong>　<span class="muted">${d.day}</span><br>${esc(d.text)}</li>`).join("");
-    const open = INTERNSHIPS.filter(c => internStatus(c) === "open").sort((a, b) => a.deadline < b.deadline ? -1 : 1);
+    const open = INTERNSHIPS.filter(c => internStatus(c) === "open");
     document.getElementById("intern-status").innerHTML = open.length
-      ? `<strong>参加者募集中：</strong>最も近い応募締切は <strong>${fmtDate(open[0].deadline)}（${weekday(open[0].deadline)}）</strong>（${esc(open[0].course)}・${leftLabel(open[0].deadline)}）です。`
+      ? `<strong>参加者募集中</strong>　応募締切　${[...new Set(open.map(c => c.days + "コース " + fmtShort(c.deadline)))].join("　／　")}`
       : `<strong>冬季インターンシップの受付は終了しました。</strong>次回の募集は<a href="news.html">ニュース</a>でお知らせします。`;
   },
 
@@ -614,20 +625,28 @@ const PAGES = {
   },
 
   /* ---------- お問い合わせ・エントリー ---------- */
+  apply() {
+    PAGES.contact();
+  },
+
   contact() {
     const form = document.getElementById("contact-form");
     const p = new URLSearchParams(location.search);
     const el = form.elements;
+    if (pageName === "contact" && p.get("type") === "intern") {
+      location.replace("apply.html" + location.search);
+      return;
+    }
 
     /* 予約できる説明会・応募できるコースだけを選択肢にする */
-    SEMINARS.filter(s => seminarStatus(s) === "open").forEach(s =>
+    if (el.seminar) SEMINARS.filter(s => seminarStatus(s) === "open").forEach(s =>
       el.seminar.add(new Option(`${fmtShort(s.date)}（${weekday(s.date)}）${s.time}　${s.title}`, s.id)));
     INTERNSHIPS.filter(c => internStatus(c) === "open").forEach(c =>
-      el.course.add(new Option(`${c.course}（${internPeriod(c)}）`, c.id)));
+      el.course.add(new Option(c.course, c.id)));
 
-    if (p.get("type")) el.type.value = p.get("type");
-    if (p.get("job")) el.job.value = p.get("job");
-    if (p.get("seminar")) el.seminar.value = p.get("seminar");
+    if (pageName !== "apply" && p.get("type")) el.type.value = p.get("type");
+    if (el.job && p.get("job")) el.job.value = p.get("job");
+    if (el.seminar && p.get("seminar")) el.seminar.value = p.get("seminar");
     if (p.get("course")) el.course.value = p.get("course");
 
     /* 種類に応じて、必要な入力欄だけを表示する */
@@ -638,6 +657,7 @@ const PAGES = {
       const show = WRAPS[t] || [];
       ["job-wrap", "course-wrap", "seminar-wrap", "student-wrap"].forEach(id => {
         const box = document.getElementById(id);
+        if (!box) return;
         box.hidden = !show.includes(id);
         box.querySelectorAll("[data-req]").forEach(x => { x.required = !box.hidden; });
       });
@@ -650,7 +670,24 @@ const PAGES = {
         : t === "seminar" ? "事前に聞きたいことがあればご記入ください。"
         : "購入したゲーム名、症状などをできるだけ具体的にご記入ください。";
     };
-    el.type.addEventListener("change", sync);
+    if (pageName === "apply") {
+      const summary = document.getElementById("course-summary");
+      function describeCourse() {
+        const course = INTERNSHIPS.find(c => c.id === el.course.value);
+        summary.textContent = course
+          ? [course.days, internPeriod(course), course.time, course.place].join("　")
+          : "参加するコースを選んでください。";
+      }
+      el.course.addEventListener("change", describeCourse);
+      describeCourse();
+    }
+    el.type.addEventListener("change", () => {
+      if (el.type.value === "intern") {
+        el.type.value = "";
+        location.href = "apply.html";
+      }
+      else sync();
+    });
     sync();
 
     const DONE = {
@@ -658,6 +695,14 @@ const PAGES = {
       seminar: "ご予約を受け付けました。開催日の前日までに、参加方法（オンラインの場合はURL）をメールでお送りします。",
       recruit: "エントリーありがとうございます。今後の選考のご案内をメールでお送りします。"
     };
+    form.addEventListener("input", e => {
+      const field = e.target;
+      if (field.getAttribute("aria-invalid") === "true" && field.value.trim() && field.checkValidity()) {
+        field.removeAttribute("aria-invalid");
+        const error = document.getElementById(field.id + "-err");
+        if (error) error.hidden = true;
+      }
+    });
     form.addEventListener("submit", e => {
       e.preventDefault();
       let first = null;
@@ -665,7 +710,10 @@ const PAGES = {
         const err = document.getElementById(el.id + "-err");
         const bad = !el.value.trim() || (el.type === "email" && !el.checkValidity());
         el.setAttribute("aria-invalid", String(bad));
-        if (err) err.hidden = !bad;
+        if (err) {
+          err.hidden = !bad;
+          if (bad) el.setAttribute("aria-errormessage", err.id);
+        }
         if (bad && !first) first = el;
       });
       if (first) { first.focus(); return; }

@@ -336,7 +336,11 @@ const SEMINARS = [
 function toDateStr(d) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
-function todayStr() { return toDateStr(new Date()); }
+/* ★ ユーザビリティテスト用：サイト上の「今日」を固定する
+   テスト期間中は全員が同じ画面を見られるよう、日付を固定しています。
+   実際の日付に戻すときは null にしてください（例：const FIXED_TODAY = null;） */
+const FIXED_TODAY = "2026-12-10";
+function todayStr() { return FIXED_TODAY || toDateStr(new Date()); }
 function addDays(dateStr, n) { const d = new Date(dateStr + "T00:00:00"); d.setDate(d.getDate() + n); return toDateStr(d); }
 /* on：判定する日付（省略時は今日）。filter(isReleased) のように使っても動くよう文字列以外は無視 */
 function isReleased(g, on) { return g.release <= (typeof on === "string" ? on : todayStr()); }
